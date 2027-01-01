@@ -26,7 +26,7 @@ THE SOFTWARE.
 
 'use strict';
 (()=>{
- const meta={"locked":"HiisnwLvcXC6vtIZZQskcs3YwQVNGeTtQDXFmV4hV3ZWNtRCN/wczYf3gq7tZOi4knhJzMIo99fqO10tWCi/35h/mpJB4Vfg5aSd63d138SGz8jRplXGgkl90qn8oUUxjtVbfh0a2fbcAayojf2O6ttGM0+Yk/SoBwRVrQRk7gqFS1pVCZdjuX7aknolCtwCFYyXHCboXydD4SF5i3PbRjRJfpc=","rev":"fc6926471da1","id":"56b8bd7abe8cc4","count":22,"files":[["m-245dea8db89b06.bin",409690],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-83498f1f30e8ae.bin",674185],["m-552926f55a8aa9.bin",678361],["m-e89c3739d65de7.bin",673464],["m-ac4fd39a2c7d38.bin",672157],["m-e624a13e5b1118.bin",637633],["m-f871a455c9648e.bin",113419],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28},version=meta.id,find=id=>document.getElementById(id);
+ const meta={"locked":"HiisnwLvcXC6vtIZZQskcs3YwQVNGeTtQDXFmV4hV3ZWNtRCN/wczYf3gq7tZOi4knhJzMIo99fqO10tWCi/35h/mpJB4Vfg5aSd63d138SGz8jRplXGgkl90qn8oUUxjtVbfh0a2fbcAayojf2O6ttGM0+Yk/SoBwRVrQRk7gqFS1pVCZdjuX7aknolCtwCFYyXHCboXydD4SF5i3PbRjRJfpc=","rev":"6cbb23857655","id":"56b8bd7abe8cc4","count":22,"files":[["m-87381967600a58.bin",604871],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-65942d46f19323.bin",503549],["m-9e41e78c38959e.bin",711800],["m-359120fb850878.bin",507365],["m-c544dfa866b41a.bin",492429],["m-1eef1335b78b47.bin",481750],["m-f65b05bdfcb022.bin",414806],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28},version=meta.id,find=id=>document.getElementById(id);
  const form=find('access'),credentials=find('credentials'),remember=find('remember'),peek=find('peek'),enter=find('enter'),secret=find('pass');
  const text=new TextEncoder(),decoder=new TextDecoder(),lockFlag='chirp-travel-lock';
  const name='chirp-travel-packets-'+version;
@@ -107,7 +107,82 @@ THE SOFTWARE.
   try{return await importKey(raw)}finally{new Uint8Array(raw).fill(0)}
  }
 
- const files=meta.files,mediaIds=files.slice(1).map((_,j)=>j+1);
+ const files=meta.files;
+
+ const portraitScreen=matchMedia('(max-aspect-ratio: 9/10)');
+ const sceneId=()=>portraitScreen.matches?meta.count:meta.count+1;
+ const isArt=i=>i>=meta.count&&i<meta.afterArt;
+ const initialParts=new Map(),pictures=Object.create(null),sources=new Map(),waitingArt=new Map(),failedArt=new Set();
+ const visibleParts=()=>[0,sceneId()];
+ let first=visibleParts(),catalog={};
+ const isFirst=i=>first.includes(i);
+ // All actual images are the original illustrated WebP files. An unloaded
+ // illustration has a distinct, local loading indicator, never a scaled bitmap.
+ const indicator='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#18846f"><circle cx="36" cy="50" r="4" opacity=".4"/><circle cx="50" cy="50" r="4" opacity=".7"/><circle cx="64" cy="50" r="4"/></g></svg>');
+ function paint(images){
+  const replacements=new Map();
+  for(const [name,uri] of Object.entries(images)){
+   if(pictures[name]&&pictures[name]!==uri)replacements.set(pictures[name],uri);
+   pictures[name]=uri
+  }
+  if(!active||!replacements.size)return;
+  for(const el of document.querySelectorAll('img,source')){
+   const key=el.tagName==='SOURCE'?'srcset':'src';
+   const src=replacements.get(el.getAttribute(key));
+   if(src)el.setAttribute(key,src)
+  }
+ }
+ function prepareArt(packet){
+  catalog=packet.catalog;
+  for(const [key,id] of Object.entries(catalog)){
+   const uri=indicator+'#pic'+key;
+   pictures[key]=uri;sources.set(uri,id)
+  }
+  paint(packet.initial);
+  for(const [id,images] of initialParts)if(isArt(id))paint(images)
+ }
+ function visibleArt(){
+  const ids=new Set();
+  for(const el of document.querySelectorAll('img,source')){
+   const prop=el.tagName==='SOURCE'?'srcset':'src';
+   if(el.closest('picture')&&portraitScreen.matches!==(prop==='srcset'))continue;
+   const id=sources.get(el.getAttribute(prop));if(id)ids.add(id)
+  }
+  return [...ids]
+ }
+ function prioritize(id){
+  if(!active||complete.has(id)||waitingArt.has(id)||failedArt.has(id))return;
+  const done=wait([id]);
+  const q=part(id).catch(()=>failedArt.add(id)).finally(()=>{
+   waitingArt.delete(id);done();update()
+  });
+  waitingArt.set(id,q)
+ }
+ function picture(key){
+  const i=catalog[key];
+  if(i&&!complete.has(i))prioritize(i);
+  return pictures[key]
+ }
+ function orient(){prioritize(sceneId())}
+ if(portraitScreen.addEventListener)portraitScreen.addEventListener('change',orient);
+ else portraitScreen.addListener(orient);
+ function retryArt(){
+  for(const id of visibleArt()){
+   failedArt.delete(id);prioritize(id)
+  }
+  update()
+ }
+ document.addEventListener('click',e=>{
+  if(!active||!waitingArt.size&&!failedArt.size)return;
+  const img=e.target.closest?.('img')||e.target.closest?.('button')?.querySelector('img');
+  if(!img||img.closest('picture'))return;
+  const id=sources.get(img.getAttribute('src'));
+  if(!id||complete.has(id))return;
+  // A child tapping a loading card must not accidentally submit an answer.
+  e.preventDefault();e.stopImmediatePropagation();
+  if(failedArt.has(id))retryArt();else prioritize(id)
+ },true);
+ let mediaIds=files.map((_,j)=>j).filter(i=>!isFirst(i));
  const incoming=new Map(),complete=new Set(),saved=new Set(),pending=new Map(),recent=new Map(),urgent=new Set();
  const limit=(promise,ms)=>new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>reject(Error('timeout')),ms);
@@ -125,15 +200,15 @@ THE SOFTWARE.
  };
  function front(){
   if(active||!phase)return;
-  const a=value(0),b=size(0),pct=percent(a,b);
+  const a=first.reduce((n,i)=>n+value(i),0),b=first.reduce((n,i)=>n+size(i),0),pct=percent(a,b);
   find('percent').textContent=pct+'%';find('meterFill').style.width=pct+'%';
   find('meter').setAttribute('aria-valuenow',pct);
-  find('downloadSize').textContent='首页文件　'+label(a)+' / '+label(b);
+  find('downloadSize').textContent='首页和原图　'+label(a)+' / '+label(b);
   if(phase!==1)return;
   const stall=Math.floor((Date.now()-last)/1000);
   if(stall>=3)info('已 '+stall+' 秒没有收到新数据。网络恢复后会自动重试。');
   else if(attempt>0)info('连接中断，正在自动重试…');
-  else info('先打开首页，图片和示范音稍后下载。')
+  else info('首页使用原图，其他课程图片和示范音稍后下载。')
  }
  function note(){
   const el=document.querySelector('.myDevice');if(!el)return;
@@ -144,17 +219,28 @@ THE SOFTWARE.
  function update(){
   if(!active)return;
   const badge=find('miniProgress');if(!badge)return;
+  // An on-demand retry can finish just after the background workers return.
+  if(paused&&mediaIds.every(i=>complete.has(i))){paused=false;finished=true}
   offline=workerOK&&saved.size===files.length;
+  const missing=failedArt.size&&visibleArt().some(id=>failedArt.has(id));
+  const panel=find('panel'),retryPicture=find('retryPicture');
+  const panelMissing=missing&&panel?.open&&[...panel.querySelectorAll('img')].some(img=>failedArt.has(sources.get(img.getAttribute('src'))));
+  if(!panelMissing)retryPicture?.remove();
+  else if(!retryPicture){
+   const btn=document.createElement('button');btn.type='button';btn.id='retryPicture';
+   btn.textContent='图片下载中断 · 点此重试';btn.className='pill';
+   btn.onclick=retryArt;panel.querySelector('.panelHead')?.after(btn)
+  }
   const priority=urgent.size>0;
   const ids=priority?[...new Set([...urgent].flat())]:mediaIds;
   let a=0,b=0;
   for(const i of ids){a+=value(i);b+=size(i)}
-  const pct=percent(a,b||1),retry=paused&&!priority;
-  badge.classList.toggle('canRetry',retry);badge.classList.toggle('urgent',priority);
+  const pct=percent(a,b||1),retry=(paused||!!missing)&&!priority;
+  badge.classList.toggle('canRetry',retry);badge.classList.toggle('urgent',priority||!!missing);
   badge.tabIndex=retry?0:-1;badge.setAttribute('aria-disabled',String(!retry));
   let text='图片和示范音 '+pct+'% · '+(a/1e6).toFixed(1)+' / '+(b/1e6).toFixed(1)+' MB';
-  if(priority)text='加载示范音 '+pct+'%';
-  else if(retry)text='下载暂停 '+pct+'% · 点此重试';
+  if(priority)text=(ids.some(isArt)?'加载课程原图 ':'加载示范音 ')+pct+'%';
+  else if(retry)text=missing?'图片下载中断 · 点此重试':'下载暂停 '+pct+'% · 点此重试';
   else if(finished)text=offline?'离线课程已就绪':cacheFailed?'请联网学习 · 本机缓存不可用':'图片和示范音已就绪';
   const line=find('miniText');
   if(line.textContent!==text)line.textContent=text;
@@ -165,7 +251,7 @@ THE SOFTWARE.
  }
  function report(i,n){
   incoming.set(i,Math.min(n,size(i)));
-  if(!i){last=Date.now();front()}else update()
+  if(!active&&isFirst(i)){last=Date.now();front()}else update()
  }
  function request(i,url){
   return new Promise((resolve,reject)=>{
@@ -206,10 +292,10 @@ THE SOFTWARE.
   }catch{}
   if(!result){
    for(let n=0;n<2;n++){
-    if(!i)attempt=n;
+    if(!active&&isFirst(i))attempt=Math.max(attempt,n);
     report(i,0);
     try{
-     const raw=await request(i,url+(n||!i&&again?'?retry='+Date.now():''));
+     const raw=await request(i,url+(n||!active&&isFirst(i)&&again?'?retry='+Date.now():''));
      report(i,size(i));
      result=await unpack(i,raw);
      if(c){
@@ -227,15 +313,18 @@ THE SOFTWARE.
   return result
  }
  function part(i){
+  if(initialParts.has(i))return Promise.resolve(initialParts.get(i));
   if(recent.has(i))return Promise.resolve(recent.get(i));
   if(!pending.has(i)){
    const p=load(i).then(data=>{
+    if(!active&&isFirst(i))initialParts.set(i,data);
+    if(active&&isArt(i)){failedArt.delete(i);paint(data)}
     if(i>0&&(i<meta.count||i>=meta.afterArt)){
      if(recent.size>=4)recent.delete(recent.keys().next().value);
      recent.set(i,data)
     }
     return data
-   }).finally(()=>pending.delete(i));
+   }).catch(err=>{incoming.delete(i);throw err}).finally(()=>pending.delete(i));
    pending.set(i,p)
   }
   return pending.get(i)
@@ -248,8 +337,10 @@ THE SOFTWARE.
   if(running||finished)return;
   running=true;paused=false;update();
   const haveCache=!!(await storage);
-  const art=i=>i>=meta.count&&i<meta.afterArt;
-  const order=[meta.count,1,2,4,...mediaIds.filter(art),meta.afterArt,...mediaIds];
+  const art=isArt;
+  // Fetch lesson artwork before starting the bulk audio download. Audio requested
+  // by the current screen still starts immediately through part().
+  const order=[...visibleArt(),...mediaIds.filter(i=>art(i)&&i>=meta.count+2),...mediaIds.filter(art),1,2,4,meta.afterArt,...mediaIds];
   const todo=[...new Set(order)].filter(i=>!complete.has(i)&&(haveCache||art(i)));
   let errors=0;
   async function take(){
@@ -257,10 +348,9 @@ THE SOFTWARE.
     const i=todo.shift();
     if(complete.has(i))continue;
     try{
-     const data=await part(i);
-     if(art(i))window.replaceLessonArt(data);
+     await part(i);
      errors=0
-    }catch{errors++}
+    }catch{errors++;if(art(i))failedArt.add(i)}
    }
   }
   await Promise.all([take(),take()]);
@@ -282,9 +372,11 @@ THE SOFTWARE.
    }
   }catch{}
  }
- window.addEventListener('online',()=>{if(paused)prepare();if(!workerOK)shell()});
+ window.addEventListener('online',()=>{if(active)retryArt();if(paused)prepare();if(!workerOK)shell()});
  function install(){
-  new MutationObserver(note).observe(find('panel'),{subtree:true,childList:true});
+  new MutationObserver(()=>{
+   note();if(failedArt.size||find('retryPicture'))update()
+  }).observe(find('panel'),{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
   document.addEventListener('click',async e=>{
    const b=e.target.closest?.('[data-do="familyLock"]');if(!b)return;
    e.preventDefault();e.stopImmediatePropagation();
@@ -314,7 +406,8 @@ THE SOFTWARE.
    const runner=document.createElement('script');runner.src=src;
    find('gate').insertAdjacentHTML('afterend','<main id="app" hidden></main><dialog id="panel"></dialog><div id="note" role="status"></div>');
    install();
-   window.chirpMedia=Object.freeze({bytes:part,json:part,wait});
+   prepareArt(packet);
+   window.chirpMedia=Object.freeze({bytes:part,json:part,wait,art:pictures,picture});
    const fail=()=>{URL.revokeObjectURL(src);reject(Error('startup'))};
    runner.onerror=fail;
    runner.onload=()=>{
@@ -324,7 +417,8 @@ THE SOFTWARE.
      active=true;find('gateStyle').remove();find('gate').remove();document.head.append(style);
      find('app').hidden=false;
      find('note').insertAdjacentHTML('afterend','<button type="button" id="miniProgress" hidden><span class="dot"></span><span id="miniText"></span><span id="miniFill"></span></button>');
-     find('miniProgress').onclick=()=>{if(paused&&!urgent.size)prepare()};
+     find('miniProgress').onclick=()=>{retryArt();if(paused)prepare()};
+     initialParts.clear();orient();
      startCourse();ready();resolve();
      setTimeout(prepare,80)
     }catch{reject(Error('startup'))}
@@ -335,9 +429,13 @@ THE SOFTWARE.
  async function openRoom(key,auto){
   if(auto&&locked())return prompt();
   accessKey=key;credentials.hidden=find('retry').hidden=true;find('transfer').hidden=false;
-  stage(1,'下载课程首页');last=Date.now();attempt=0;front();
+  first=visibleParts();mediaIds=files.map((_,j)=>j).filter(i=>!isFirst(i));
+  stage(1,'下载首页原图');last=Date.now();attempt=0;front();
   clock=setInterval(front,500);
-  const packet=await part(0);
+  const transfers=await Promise.allSettled(first.map(part));
+  const bad=transfers.find(x=>x.status==='rejected');
+  if(bad)throw bad.reason;
+  const packet=transfers[0].value;
   stage(2,'打开课程');info('首页下载完成，正在确认本机访问权限…');
   if(auto&&locked())return prompt();
   window.familyRemembered=auto||await enroll(key);
