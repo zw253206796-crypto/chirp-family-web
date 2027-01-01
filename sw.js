@@ -1,15 +1,19 @@
 'use strict';
-const rev='1bfb83c81481',prefix='chirp-travel-shell-',name=prefix+rev;
+const rev='fc6926471da1',prefix='chirp-travel-shell-',name=prefix+rev;
 const root=self.registration.scope;
-const paths=['./','gate.js?rev='+rev,'badge.png','badge.svg','manifest.webmanifest'].map(p=>new URL(p,root).href);
+const first=root+'start.html';
+const paths=[first,root+'mobile.js?rev='+rev,root+'badge.svg',root+'badge.png',root+'manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name);
- for(const url of paths){
+ await Promise.all(paths.map(async url=>{
   const res=await fetch(url,{credentials:'omit',cache:'reload',redirect:'error',referrerPolicy:'no-referrer'});
   if(!res.ok||res.url!==url)throw Error('Failed to prepare app');
-  if(url===root&&!(await res.clone().text()).includes('name="family-access" content="'+rev+'"'))throw Error('App update pending');
+  if(url===first){
+   if(!(await res.clone().text()).includes('name="family-access" content="'+rev+'"'))throw Error('Page update pending');
+   await c.put(root,res.clone())
+  }
   await c.put(url,res)
- }
+ }));
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -19,12 +23,15 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
  const req=e.request;if(req.method!=='GET')return;
  const uri=new URL(req.url);uri.hash='';
- const page=req.mode==='navigate'&&[root,root+'index.html'].includes(uri.origin+uri.pathname);
- const target=page?root:uri.href;
- if(!paths.includes(target))return;
+ const path=uri.origin+uri.pathname;
+ const page=req.mode==='navigate'&&[root,root+'index.html',first].includes(path)&&!uri.search;
+ const target=page?(path===first?first:root):uri.href;
+ if(target!==root&&!paths.includes(target))return;
  e.respondWith((async()=>{
-  const cached=await caches.match(target,{cacheName:name,ignoreVary:true});
-  if(cached)return cached;
+  try{
+   const cached=await Promise.race([caches.match(target,{cacheName:name,ignoreVary:true}),new Promise(r=>setTimeout(()=>r(null),1300))]);
+   if(cached)return cached
+  }catch{}
   return fetch(req)
  })())
 })

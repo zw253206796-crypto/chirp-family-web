@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="family-access" content="1bfb83c81481">
+<meta name="family-access" content="fc6926471da1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#bcefed">
@@ -49,6 +49,30 @@ button:focus-visible{outline:3px solid #258b84;outline-offset:3px}
 .hint{border-top:1px dashed #c4daca;padding-top:16px;margin:9px 0 0;font-size:14px}
 @media(max-height:530px){main{padding-top:26px;align-items:start}form{padding-bottom:12px}.logo{margin:-48px auto 2px;width:76px}label{margin-top:10px}h1{font-size:26px}.hint{padding-top:7px}#status{margin-top:6px}}
 </style>
+<style id="transferStyle">
+#transfer{margin:20px 0 3px;text-align:left}
+#transfer[hidden],#retry[hidden],#credentials[hidden],#miniProgress[hidden]{display:none!important}
+#transfer .line{display:flex;gap:6px;align-items:center;justify-content:space-between;color:#096456;font-weight:800;font-size:16px}
+#percent{font-variant-numeric:tabular-nums;font-size:21px;color:#03705e}
+#meter{height:16px;background:#d8eee7;box-shadow:inset 0 2px 2px #17423214;border-radius:24px;overflow:hidden;margin:9px 0}
+#meterFill{height:100%;width:0;background:linear-gradient(90deg,#008671,#0faa85);border-radius:24px;transition:width .15s}
+#downloadSize{font-size:14px;color:#406863;font-variant-numeric:tabular-nums}
+#retry{background:#087966;color:#fff;border-radius:16px;box-shadow:0 4px 0 #04544a;display:block;width:100%;font-size:18px;font-weight:700;margin:14px 0 18px;padding:11px}
+#transfer:not([hidden])~#status{font-size:15px;text-align:left;font-weight:500}
+#transfer:not([hidden])~.hint{margin-top:16px}
+#miniProgress{position:fixed;display:flex;align-items:center;justify-content:center;overflow:hidden;left:50%;transform:translateX(-50%);bottom:max(3px,env(safe-area-inset-bottom));z-index:42;font-family:inherit;font-size:13px;font-weight:700;line-height:1.5;width:max-content;min-width:min(222px,70vw);max-width:96vw;height:29px;border:1px solid #fff;border-radius:16px;color:#114f43;padding:1px 13px 3px;background:#fffff5fa;box-shadow:0 2px 8px #00423720;pointer-events:none}
+#miniFill{position:absolute;bottom:0;left:0;height:4px;background:#0ba57a;transition:width .14s;width:0}
+#miniProgress.canRetry{pointer-events:auto;cursor:pointer;color:#963517;background:#fff7e1}
+#miniProgress.canRetry #miniFill{background:#eb9528}
+#miniProgress .dot{width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:6px}
+#miniText{font-variant-numeric:tabular-nums;white-space:nowrap}
+#app.home:has(~#miniProgress:not([hidden])) .dock{bottom:max(4.5%,calc(36px + env(safe-area-inset-bottom)))}
+#app:not(.home)~#miniProgress:not(.urgent){display:none}
+@media(max-height:560px){#miniProgress{left:auto;right:4px;bottom:2px;transform:none;font-size:12px;min-width:130px;height:23px}#app.home:has(~#miniProgress:not([hidden])) .dock{bottom:26px}}
+@media(prefers-reduced-motion:reduce){#meterFill,#miniFill{transition:none}}
+
+#bootHelp{animation:showHelp 7s step-end both}@keyframes showHelp{from{visibility:hidden}to{visibility:visible}}
+</style>
 </head>
 <body>
 <main id="gate">
@@ -64,10 +88,18 @@ button:focus-visible{outline:3px solid #258b84;outline-offset:3px}
 <p id="shared" class="shared">下次直接继续学习。共用设备请取消勾选。</p>
 <button id="enter" type="submit">进入课程</button>
 </div>
-<p id="status" role="status" aria-live="polite">正在读取本机进度…</p>
+<section id="transfer" hidden aria-label="课程加载进度">
+<div class="line"><span id="step">下载课程首页</span><strong id="percent">0%</strong></div>
+<div id="meter" role="progressbar" aria-label="首页文件下载" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="meterFill"></div></div>
+<div id="downloadSize"></div>
+</section>
+<p id="status" role="status" aria-live="polite">正在检查本机记录…</p>
+<button type="button" id="retry" hidden>重新加载</button>
+
+<p id="bootHelp">若长时间没有反应，请检查网络并刷新页面。</p>
 <p class="hint">首次请联网，学习进度自动保存在这台设备上</p>
 </form>
 </main>
 <noscript>请用 Safari 的普通标签页打开并启用 JavaScript。</noscript>
-<script src="gate.js?rev=1bfb83c81481" defer></script>
+<script src="mobile.js?rev=fc6926471da1" defer></script>
 </body></html>
