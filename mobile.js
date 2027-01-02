@@ -26,7 +26,7 @@ THE SOFTWARE.
 
 'use strict';
 (()=>{
- const meta={"locked":"HiisnwLvcXC6vtIZZQskcs3YwQVNGeTtQDXFmV4hV3ZWNtRCN/wczYf3gq7tZOi4knhJzMIo99fqO10tWCi/35h/mpJB4Vfg5aSd63d138SGz8jRplXGgkl90qn8oUUxjtVbfh0a2fbcAayojf2O6ttGM0+Yk/SoBwRVrQRk7gqFS1pVCZdjuX7aknolCtwCFYyXHCboXydD4SF5i3PbRjRJfpc=","rev":"6cbb23857655","id":"56b8bd7abe8cc4","count":22,"files":[["m-87381967600a58.bin",604871],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-65942d46f19323.bin",503549],["m-9e41e78c38959e.bin",711800],["m-359120fb850878.bin",507365],["m-c544dfa866b41a.bin",492429],["m-1eef1335b78b47.bin",481750],["m-f65b05bdfcb022.bin",414806],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28},version=meta.id,find=id=>document.getElementById(id);
+ const meta={"locked":"HiisnwLvcXC6vtIZZQskcs3YwQVNGeTtQDXFmV4hV3ZWNtRCN/wczYf3gq7tZOi4knhJzMIo99fqO10tWCi/35h/mpJB4Vfg5aSd63d138SGz8jRplXGgkl90qn8oUUxjtVbfh0a2fbcAayojf2O6ttGM0+Yk/SoBwRVrQRk7gqFS1pVCZdjuX7aknolCtwCFYyXHCboXydD4SF5i3PbRjRJfpc=","rev":"bcfa6ee61ad5","id":"56b8bd7abe8cc4","count":22,"files":[["m-87381967600a58.bin",604871],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-65942d46f19323.bin",503549],["m-9e41e78c38959e.bin",711800],["m-359120fb850878.bin",507365],["m-c544dfa866b41a.bin",492429],["m-1eef1335b78b47.bin",481750],["m-f65b05bdfcb022.bin",414806],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28},version=meta.id,find=id=>document.getElementById(id);
  const form=find('access'),credentials=find('credentials'),remember=find('remember'),peek=find('peek'),enter=find('enter'),secret=find('pass');
  const text=new TextEncoder(),decoder=new TextDecoder(),lockFlag='chirp-travel-lock';
  const name='chirp-travel-packets-'+version;
@@ -40,8 +40,8 @@ THE SOFTWARE.
   const view=secret.type==='password';
   secret.type=view?'text':'password';peek.textContent=view?'隐藏':'显示';peek.setAttribute('aria-pressed',String(view))
  };
- const access=()=>location.hash.slice(1);
- const linked=()=>/^[A-Za-z0-9_-]{22}$/.test(access());
+ const access=()=>location.hash.slice(1).split('~')[0];
+ const linked=()=>/^[A-Za-z0-9_-]{22}$/.test(access())&&/^#[\w-]{22}(?:~\d{6})?$/.test(location.hash);
  function deviceIO(op,record){
   return new Promise((resolve,reject)=>{
    let db,tx,finished=false;
@@ -94,9 +94,9 @@ THE SOFTWARE.
   const encrypted=value instanceof Uint8Array?value:new Uint8Array(value);
   return crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.subarray(0,12),additionalData:text.encode(label)},key,encrypted.subarray(12))
  }
- async function invitation(){
-  if(!linked())throw Error('link');
-  const decoded=bytes(access().replaceAll('-','+').replaceAll('_','/')+'==');
+ async function invitation(token=access()){
+  if(!/^[A-Za-z0-9_-]{22}$/.test(token))throw Error('link');
+  const decoded=bytes(token.replaceAll('-','+').replaceAll('_','/')+'==');
   const wrap=await importKey(decoded);
   return JSON.parse(decoder.decode(await decrypt(wrap,bytes(meta.locked),'family-invite/'+version)))
  }
@@ -358,6 +358,294 @@ THE SOFTWARE.
   paused=mediaIds.some(i=>(haveCache||art(i))&&!complete.has(i));
   finished=!paused;update()
  }
+// Kept inside the gate's closure. No invitation, progress or password in the manifest.
+const desktop=(()=>{
+ const ua=navigator.userAgent;
+ const apple=/iPhone|iPad|iPod/i.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const android=/Android/i.test(ua);
+ const inApp=/MicroMessenger|QQ\/|FBAN|FBAV|Instagram|Line\//i.test(ua);
+ const stand=matchMedia('(display-mode: standalone)'),full=matchMedia('(display-mode: fullscreen)');
+ const minimal=matchMedia('(display-mode: minimal-ui)');
+ const fromIcon=()=>navigator.standalone===true||stand.matches||minimal.matches||
+   (full.matches&&!current()&&(new URLSearchParams(location.search).has('home')||android||apple));
+ const current=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const installed=()=>fromIcon()||installedNow;
+ let installedNow=false,installEvent=null,tab=apple?'apple':android?'android':'computer',reason='',busyScreen=false;
+ let previousHash='',focusReturn=null,showing=false;
+ const launch=find('launchDialog');
+ const icon=(path,w=24)=>'<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+ const shapes={
+  expand:icon('<path d="M3 9V4a1 1 0 0 1 1-1h5M15 3h5a1 1 0 0 1 1 1v5M21 15v5a1 1 0 0 1-1 1h-5M9 21H4a1 1 0 0 1-1-1v-5"/>'),
+  shrink:icon('<path d="M3 9h6V3M15 3v6h6M21 15h-6v6M9 21v-6H3"/>'),
+  add:icon('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'),
+  share:icon('<path d="M8 8H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-3M12 14V2M8 6l4-4 4 4"/>'),
+  close:icon('<path d="m6 6 12 12M6 18 18 6"/>'),
+  check:icon('<path d="M4 12l5 5L20 6"/>'),
+  dots:icon('<g fill="currentColor" stroke="none"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="20" r="2"/></g>'),
+  copy:icon('<rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5V4.5A2.5 2.5 0 0 0 12.5 2h-7A2.5 2.5 0 0 0 3 4.5v8A2.5 2.5 0 0 0 5.5 15"/>'),
+  help:icon('<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .5-1.5 1-1.5 2M12 17h.01"/>')
+ };
+ const manifest=document.querySelector('link[rel=manifest]');
+ if(apple&&manifest)manifest.href='apple.webmanifest?rev='+meta.rev;
+ const fullAction=()=>current()?'退出全屏':full.matches?'全屏中':fromIcon()&&apple&&!canRequest()?'主屏模式':'全屏';
+ function canRequest(){
+  return !!((document.fullscreenEnabled!==false&&document.documentElement.requestFullscreen)||
+   (document.webkitFullscreenEnabled!==false&&document.documentElement.webkitRequestFullscreen))
+ }
+ function control(type,compact=false){
+  const b=document.createElement('button');
+  b.type='button';b.dataset.launch=type;b.className='screenKey'+(compact?' screenSmall':'');
+  b.setAttribute('aria-haspopup',type==='help'?'dialog':'false');
+  return b
+ }
+ function refresh(){
+  for(const b of document.querySelectorAll('[data-launch="screen"],[data-launch="help"]')){
+   const isScreen=b.dataset.launch==='screen',isSmall=b.classList.contains('screenSmall');
+   const label=isScreen?fullAction():installed()?'使用指引':'加到桌面';
+   const glyph=isScreen?(current()?'shrink':full.matches||label==='主屏模式'?'check':'expand'):installed()?'help':'add';
+   const title=isScreen?(label==='全屏'?'全屏':label):(installed()?'桌面图标使用指引':'添加到手机主屏幕');
+   const html=shapes[glyph]+(isSmall?'':'<span>'+label+'</span>');
+   if(b.dataset.caption!==label){
+    b.innerHTML=html;b.dataset.caption=label;b.setAttribute('aria-label',title);b.title=title
+   }
+   if(isScreen)b.setAttribute('aria-pressed',String(!!current()||full.matches));
+  }
+ }
+ function gateControls(){
+  const tools=find('welcomeTools');
+  tools.append(control('screen'),control('help'));
+  refresh()
+ }
+ function inject(){
+  const app=find('app');if(!app||app.querySelector('.screenKey'))return;
+  const welcome=app.querySelector('.welcome');
+  if(welcome){
+   const parent=app.querySelector('header [data-do="parents"]');
+   if(parent)parent.setAttribute('aria-label','家长区');
+   const row=document.createElement('div');row.className='homeTools';
+   const resume=welcome.querySelector('.offlineLink');
+   if(resume)row.append(resume);
+   row.append(control('screen'),control('help'));welcome.append(row)
+  }else{
+   const header=app.querySelector('header'),audio=header?.querySelector('.audio');
+   if(!header)return;
+   const action=control('screen',true);
+   if(audio&&audio.parentNode===header)header.insertBefore(action,audio);else header.append(action)
+  }
+  refresh()
+ }
+ function attach(){
+  new MutationObserver(inject).observe(find('app'),{childList:true});
+  inject()
+ }
+ function progress(){
+  try{return active&&(frontier()>0||data.runs[0])?routeCode():''}catch{return ''}
+ }
+ function privateURL(code){
+  if(!linked())return '';
+  const u=new URL('start.html',location.href);
+  u.searchParams.set('v',meta.rev);u.hash=access()+(code?'~'+code:'');
+  return u.href
+ }
+ function adjustAppleBookmark(){
+  // An installed Safari app may have its own store. Only the six-digit checkpoint
+  // travels with the bookmark, in its local fragment, never a network request.
+  if(!apple||!linked()||fromIcon()||!progress()||previousHash)return;
+  const suffix='#'+access()+'~'+progress();
+  if(location.hash===suffix)return;
+  try{previousHash=location.hash;history.replaceState(history.state,'',suffix)}catch{previousHash=''}
+ }
+ function resetHash(){
+  if(!previousHash)return;
+  try{history.replaceState(history.state,'',previousHash)}catch{}
+  previousHash=''
+ }
+ function currentApp(){
+  const note=fromIcon()?'已从主屏幕打开，浏览器地址栏已隐藏。':'桌面图标已添加。下次点小黄鸡就能打开。';
+  const end=apple?'从屏幕底部上滑或按主屏幕按钮，即可回到桌面。':'用手机的主屏幕手势或主屏键即可回到桌面。';
+  return note+(fromIcon()?(apple||android?end:'关闭窗口即可退出。'):'')
+ }
+ const steps={
+  apple:[
+   '用 <b>Safari</b> 打开，点 '+shapes.share+'「分享」。找不到时，先点「更多」或页面菜单。',
+   '下滑选 '+shapes.add+'「<b>添加到主屏幕</b>」。没有此项时，到底部「编辑操作」中添加。',
+   '若看到「<b>作为网页 App 打开</b>」，请开启。点「添加」，回桌面点小黄鸡。'
+  ],
+  android:[
+   '在 <b>Chrome</b> 中点右上角 '+shapes.dots+'「更多」。',
+   '选「<b>添加到主屏幕</b>」或「安装并创建快捷方式」，优先选「安装应用」。',
+   '点「<b>安装</b>」或「添加」。如果只提供快捷方式，打开图标后再点「全屏」。'
+  ],
+  computer:[
+   '在 Chrome 或 Edge 里打开家庭链接。',
+   '点地址栏的安装图标，或在浏览器菜单的「应用」中选择安装此网站。',
+   '从桌面打开啾啾英语，点「全屏」进入。点「退出全屏」或按 Esc 退出。'
+  ]
+ };
+ function describe(){
+  const status=find('launchNote');
+  let message=reason;
+  if(!message&&installed())message=currentApp();
+  if(!message&&inApp)message='请先点右上角菜单，在'+(apple?' Safari ':'系统浏览器')+'中打开家庭链接。';
+  if(!message)message=tab==='apple'?'从桌面打开，隐藏 Safari 地址栏。':tab==='android'?'从桌面图标进入，全屏学习。':'选择设备，查看添加步骤。';
+  status.textContent=message;
+  find('deviceTitle').textContent=installed()?'主屏幕使用指引':'把啾啾加到桌面';
+  const command=find('addNow');
+  command.hidden=!installEvent||installed()||tab==='apple'||(tab==='android'&&!android)||(tab==='computer'&&(apple||android));
+  command.disabled=false;
+  find('howSteps').innerHTML=steps[tab].map((c,i)=>'<li><span>'+(i+1)+'</span><div>'+c+'</div></li>').join('');
+  for(const b of launch.querySelectorAll('[data-system]'))b.setAttribute('aria-pressed',String(b.dataset.system===tab));
+  const token=progress(),canCopy=linked();
+  find('launchToken').textContent=token?'续学码 '+token:'首次从图标打开';
+  find('migration').textContent=token?
+   '图标首次打开可能要重新验证。若进度没接上，在首页点「恢复进度」输入这 6 位数，找回关卡和贴纸。':
+   '若提示验证，粘贴家庭链接，输入原密码并勾选「记住这台设备」。以后从同一个图标进入。';
+  find('copyLink').hidden=!canCopy;
+  find('copyLink').innerHTML=shapes.copy+(token?'复制续学链接':'复制家庭链接');
+  find('copyHelp').textContent=canCopy&&token?'验证时可粘贴此链接。仅限家人使用。':'';
+  find('manualLink').hidden=true;
+  find('manualLink').value='';
+  find('launchScroll').scrollTop=0
+ }
+ function guide(msg=''){
+  if(showing)return;
+  showing=true;focusReturn=document.activeElement;
+  tab=apple?'apple':android?'android':'computer';reason=msg;
+  adjustAppleBookmark();describe();
+  if(launch.showModal)launch.showModal();
+  else launch.setAttribute('open','');
+  launch.querySelector('[data-launch="close"]').focus({preventScroll:true});
+  find('launchScroll').scrollTop=0
+ }
+ function closed(){
+  showing=false;resetHash();find('manualLink').value='';
+  if(focusReturn?.isConnected)focusReturn.focus({preventScroll:true});
+  focusReturn=null
+ }
+ function close(){
+  if(launch.open&&launch.close)launch.close();
+  else{launch.removeAttribute('open');closed()}
+ }
+ launch.addEventListener('close',closed);
+ launch.addEventListener('cancel',e=>{e.preventDefault();close()});
+ launch.addEventListener('click',e=>{if(e.target===launch){
+  const r=launch.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
+ }});
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(showing){e.preventDefault();e.stopImmediatePropagation();close()}
+  else if(current())e.stopImmediatePropagation()
+ },true);
+ async function copy(){
+  const v=privateURL(progress());if(!v)return;
+  const t=find('copyHelp'),field=find('manualLink');
+  try{
+   await navigator.clipboard.writeText(v);
+   t.textContent='已复制。若图标首次打开要求验证，粘贴此链接即可。';
+   field.hidden=true
+  }catch{
+   field.hidden=false;field.value=v;field.focus();field.select();field.setSelectionRange(0,v.length);
+   t.textContent='请长按下面的链接，选择「拷贝」或「复制」。';
+   field.scrollIntoView({block:'nearest'})
+  }
+ }
+ async function installNow(){
+  const e=installEvent;if(!e)return describe();
+  installEvent=null;find('addNow').disabled=true;
+  try{
+   const result=await e.prompt();
+   const choice=result?.outcome?result:await e.userChoice;
+   reason=choice?.outcome==='accepted'?'已确认安装，完成后请在桌面找小黄鸡。':'可以稍后再从浏览器菜单添加。'
+  }catch{reason='请按下面的步骤从浏览器菜单添加。'}
+  if(installedNow)reason='';
+  if(showing)describe()
+ }
+ window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();installEvent=e;
+  if(showing)describe()
+ });
+ window.addEventListener('appinstalled',()=>{
+  installedNow=true;installEvent=null;reason='';refresh();
+  if(showing)describe()
+ });
+ const noFull=()=>inApp?'当前窗口不能全屏。请先点右上角菜单，用'+(apple?' Safari ':'系统浏览器')+'打开。':apple?'请从主屏幕图标进入，隐藏 Safari 地址栏。':'当前浏览器没有允许全屏。可从浏览器菜单添加到桌面。';
+ async function toggle(){
+  if(busyScreen)return;
+  if(!current()&&(full.matches||!canRequest()))return guide(fromIcon()?currentApp():noFull());
+  busyScreen=true;
+  try{
+   if(current()){
+    const out=document.exitFullscreen||document.webkitExitFullscreen;
+    if(!out)return guide('请使用系统返回键、退出手势或 Esc 退出全屏。');
+    await out.call(document)
+   }else{
+    const root=document.documentElement;
+    if(root.requestFullscreen&&document.fullscreenEnabled!==false)await root.requestFullscreen({navigationUI:'hide'});
+    else await root.webkitRequestFullscreen();
+    if(!current()&&!full.matches)setTimeout(()=>{if(!current()&&!full.matches)guide(fromIcon()?currentApp():noFull())},650)
+   }
+  }catch{guide(current()?'请使用系统返回键、退出手势或 Esc 退出全屏。':fromIcon()?currentApp():noFull())}
+  finally{busyScreen=false;refresh()}
+ }
+ for(const key of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(key,refresh);
+ for(const query of [full,stand,minimal]){
+  if(query.addEventListener)query.addEventListener('change',refresh);else query.addListener(refresh)
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-launch],[data-system]');
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(b.dataset.system){tab=b.dataset.system;reason='';describe();return}
+  switch(b.dataset.launch){
+   case 'screen':toggle();break;
+   case 'help':guide();break;
+   case 'close':close();break;
+   case 'install':installNow();break;
+   case 'copy':copy();break
+  }
+ },true);
+ function recover(){
+  const code=location.hash.match(/^#[\w-]{22}~(\d{6})$/)?.[1];
+  if(!code)return;
+  try{
+   const snapshot=decodeRoute(code);
+   if(snapshot&&acceptRoute(snapshot)){
+    day=suggested();applyPrefs();save();home();toast('已接上原来的关卡和贴纸')
+   }
+   history.replaceState(history.state,'','#'+access())
+  }catch{}
+ }
+ gateControls();
+ return {attach,recover,fromIcon,close}
+})();
+
+const join=find('joinHome'),field=find('inviteInput'),linkButton=find('useLink');
+function askLink(){
+ join.hidden=false;credentials.hidden=true;secret.disabled=true;
+ info(desktop.fromIcon()?'只需在这个图标中验证一次。':'请使用家长提供的完整家庭链接打开课程。')
+}
+async function joinHome(){
+ if(busy||join.hidden)return;
+ let link;
+ try{
+  link=new URL(field.value.trim());
+  const base=new URL('./',location.href);
+  if(link.origin!==base.origin||link.username||link.password||
+     !['','start.html','index.html'].some(n=>link.pathname===base.pathname+n)||
+     !/^#[\w-]{22}(?:~\d{6})?$/.test(link.hash))throw Error('link')
+ }catch{return info('请复制完整的啾啾英语家庭链接，保留末尾的 # 和后面的字符。',true)}
+ busy=true;linkButton.disabled=true;
+ try{
+  await invitation(link.hash.slice(1,23));
+  history.replaceState(history.state,'',link.hash);
+  field.value='';secret.disabled=false;join.hidden=true;prompt();secret.focus()
+ }catch{info('这个家庭链接无效，请重新复制后粘贴。',true)}
+ finally{busy=false;linkButton.disabled=false}
+}
+linkButton.onclick=joinHome;
+field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinHome()}});
+
  async function shell(){
   try{
    if(!navigator.serviceWorker||!window.caches)return;
@@ -365,7 +653,7 @@ THE SOFTWARE.
    await navigator.serviceWorker.ready;
    for(let n=0;n<30;n++){
     const k='chirp-travel-shell-'+meta.rev;
-    if(await caches.has(k)&&(await (await caches.open(k)).keys()).length===6){
+    if(await caches.has(k)&&(await (await caches.open(k)).keys()).length===11){
      workerOK=true;update();return
     }
     await new Promise(r=>setTimeout(r,650))
@@ -393,6 +681,7 @@ THE SOFTWARE.
    if(typeof courseStore==='undefined'||!courseStore.started||courseStore.opening){
     if(performance.now()<until)setTimeout(afterStorage,35);return
    }
+   desktop.recover();
    if(mode==='home'&&!find('panel').open&&data.runs[day]&&!data.done[day]&&!checkpoint(day).pending)resumeLesson(day);
    note()
   }
@@ -419,7 +708,7 @@ THE SOFTWARE.
      find('note').insertAdjacentHTML('afterend','<button type="button" id="miniProgress" hidden><span class="dot"></span><span id="miniText"></span><span id="miniFill"></span></button>');
      find('miniProgress').onclick=()=>{retryArt();if(paused)prepare()};
      initialParts.clear();orient();
-     startCourse();ready();resolve();
+     desktop.attach();startCourse();ready();resolve();
      setTimeout(prepare,80)
     }catch{reject(Error('startup'))}
    };
@@ -463,7 +752,7 @@ THE SOFTWARE.
   }
  }
  form.onsubmit=async e=>{
-  e.preventDefault();if(busy||credentials.hidden)return;
+  e.preventDefault();if(!join.hidden)return joinHome();if(busy||credentials.hidden)return;
   if(!secret.value)return info('请输入密码。',true);
   busy=true;enter.disabled=remember.disabled=true;info('正在验证…');
   try{
@@ -481,7 +770,7 @@ THE SOFTWARE.
     window.familyRemembered=true;try{await openRoom(rec.key,true);return}catch(err){onFail(err);return}
    }
   }
-  if(!linked())return info('请使用家长提供的完整家庭链接打开课程。');
+  if(!linked())return askLink();
   prompt()
  }
  window.addEventListener('storage',e=>{if(e.key===lockFlag&&e.newValue&&!locking)location.reload()});

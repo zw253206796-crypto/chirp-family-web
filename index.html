@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="family-access" content="6cbb23857655">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="family-access" content="bcfa6ee61ad5">
+<link rel="manifest" href="manifest.webmanifest?rev=bcfa6ee61ad5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#bcefed">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -11,8 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="啾啾英语">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<link rel="apple-touch-icon" href="badge.png">
-<link rel="icon" href="badge.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="192x192" type="image/png" href="icon-192.png">
 <title>啾啾英语</title>
 <style id="gateStyle">
 *{box-sizing:border-box}
@@ -73,6 +75,156 @@ button:focus-visible{outline:3px solid #258b84;outline-offset:3px}
 
 #bootHelp{animation:showHelp 7s step-end both}@keyframes showHelp{from{visibility:hidden}to{visibility:visible}}
 </style>
+<style id="screenStyle">
+/* Mobile, tablet and desktop launch controls. */
+#joinHome[hidden],#launchDialog:not([open]),#launchDialog [hidden],#welcomeTools[hidden]{display:none!important}
+#joinHome label{margin-top:18px}
+#joinTips{font-size:15px;text-align:left;line-height:1.5}
+#inviteInput{border-radius:15px;padding:13px;background:#fff;box-shadow:inset 0 0 0 2px #aed9cf;color:#164f4b;text-align:left}
+#inviteInput:focus{box-shadow:inset 0 0 0 2px #087966,0 0 0 4px #ccf4e9}
+#useLink{width:100%;font-size:17px;font-weight:800;color:#fff;border-radius:16px;background:#087966;padding:12px 8px;box-shadow:0 4px 0 #05544b;margin:14px 0 7px}
+#welcomeTools,.homeTools{display:flex;align-items:center;justify-content:center;pointer-events:auto;gap:7px}
+#welcomeTools{margin:12px 0 1px}
+#gate #welcomeTools .screenKey{background:#e5f7ed;box-shadow:none;border:1px solid #bfe7d8;min-height:40px;padding:7px 13px;font-size:15px}
+#gate #welcomeTools .screenKey:last-child{background:#fff2cf;border-color:#f3ddae}
+#gate #status:empty{display:none}
+#app .homeTools{position:absolute;top:calc(100% + 1.15vh);left:50%;transform:translateX(-50%);width:max-content;max-width:99vw;z-index:6}
+#app .homeTools .offlineLink,#app .screenKey,#gate .screenKey{
+ position:relative;inset:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:0;
+ padding:7px 13px;min-height:36px;border:1.5px solid #fffef4;border-radius:30px;
+ line-height:1.1;white-space:nowrap;font:800 clamp(14px,1.72vh,18px)/1.16 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+ color:#075e55;background:#fffef2f5;box-shadow:0 3px 0 #0c785332,0 4px 7px #0a5b5020;
+ text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+#app .homeTools .screenKey[data-launch=help],#gate .screenKey[data-launch=help]{background:#fff2c5;color:#83500b}
+#app .homeTools .screenKey[aria-pressed=true]{background:#067769;color:#fff}
+#app .homeTools svg,#app .screenKey svg,#gate .screenKey svg{width:1.12em;height:1.12em;display:inline-block;flex-shrink:0}
+#app.home>header,#app.game>header{padding-left:max(var(--sidePad,3vw),calc(env(safe-area-inset-left) + 6px));padding-right:max(var(--sidePad,3vw),calc(env(safe-area-inset-right) + 6px))}
+#app.home>header{padding-top:max(env(safe-area-inset-top),clamp(12px,2vh,38px))}
+#app.game>header{padding-top:max(env(safe-area-inset-top),clamp(8px,1.9vh,22px))}
+#app.game>header .screenSmall{padding:0;min-height:0;flex:none;width:var(--screenD,44px);height:var(--screenD,44px);font-size:18px;border:2px solid #fff;box-shadow:var(--sh)}
+#app.game>header .screenSmall[aria-pressed=true]{background:#087966;color:white}
+#app.game>header .trail{margin-inline:auto;min-width:0}
+#app.game>header .screenSmall+.audio{margin-left:clamp(5px,1vw,15px)}
+#app.home .homeTools>.offlineLink.localCaution{inset:auto;color:#884309;background:#fff1c3}
+@supports (height:100dvh){:root:fullscreen,#app{--h:100dvh}}
+@media(min-width:1000px) and (min-height:600px){
+ #app.game>header {--screenD:clamp(45px,6.12vh,64px)}
+ #app .homeTools .offlineLink,#app .homeTools .screenKey{min-height:40px;padding-inline:17px}
+}
+@media(max-width:520px){
+ #app .homeTools{gap:6px}
+ #app .homeTools .offlineLink,#app .homeTools .screenKey{padding:7px 10px;font-size:14px;min-height:35px;gap:4px}
+ #app.game>header .trail>span:not(.active){padding:2px}
+ #app.game>header .trail{gap:3px}
+ #app.game>header .trail>span:not(.active) b{width:1.15em}
+}
+@media(max-width:375px){
+ #app .homeTools .offlineLink,#app .homeTools .screenKey{padding:6px 8px;font-size:13px;gap:3px;min-height:33px}
+ #app .homeTools{gap:4px}
+ #app.game>header{--sidePad:2.5vw;--screenD:40px}
+ #app.game>header .round{width:40px;height:40px}
+ #app.game>header .trail{font-size:12px;gap:2px}
+}
+@media(max-width:350px){
+ #app .homeTools .offlineLink svg{display:none}
+ #app.game>header .trail span:not(.active){padding:0}
+ #app.game>header .trail>.active{padding:4px 6px 4px 4px}
+ #app.game>header .trail:has(.active)>span:not(.active){display:none}
+ #app.game>header .trail .active{font-size:14px}
+ #app.home>header{--sidePad:2.4vw}
+}
+@media(max-aspect-ratio:9/10) and (max-height:680px){
+ #app .homeTools{top:calc(100% + 5px)}
+ #app .homeTools .offlineLink,#app .homeTools .screenKey{min-height:31px;padding-block:5px}
+}
+@media(min-aspect-ratio:91/100) and (max-height:585px){
+ #app.home>header{padding-top:max(7px,env(safe-area-inset-top))}
+ #app .welcome .homeTools{left:max(3vw,env(safe-area-inset-left));top:calc(46px + env(safe-area-inset-top));transform:none;flex-flow:column;gap:6px}
+ #app .homeTools .offlineLink,#app .homeTools .screenKey{min-height:30px;padding:5px 9px;font-size:13px}
+ #app .homeTools .screenKey{min-width:94px}
+ #app.game>header{--screenD:38px}
+}
+@media(orientation:landscape) and (max-width:740px) and (max-height:500px){
+ #app.home>header nav{gap:5px}
+ #app.home>header nav button{height:38px;width:38px;min-width:38px;padding:0}
+ #app.home>header nav button[data-do="parents"]{font-size:0}
+ #app.home>header nav button[data-do="parents"] svg{display:block;width:21px;height:21px}
+ #app.home .homeTools .offlineLink svg{display:none}
+ #app.home .welcome .homeTools{top:calc(40px + env(safe-area-inset-top));gap:5px}
+ #app.home .welcome .homeTools button{min-height:30px;padding-block:4px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #app.home:has(~#miniProgress:not([hidden])) .dock{bottom:30px}
+ #app.home .dock .side{height:4.72em}
+}
+@media(min-width:351px) and (max-width:414px){
+ #app.game>header .trail>span{flex-shrink:0;white-space:nowrap}
+ #app.game>header .trail:has(.active){font-size:12.75px}
+ #app.game>header .trail span:not(.active){padding-inline:1px}
+}
+@media (display-mode:standalone),(display-mode:fullscreen){
+ #app.home>header{padding-top:max(clamp(10px,2vh,25px),calc(env(safe-area-inset-top) + 4px))}
+ #app.home .dock{bottom:max(5%,calc(5px + env(safe-area-inset-bottom)))}
+ #app.game .stage{padding-bottom:max(2.2vh,env(safe-area-inset-bottom))}
+}
+#launchDialog{
+ --lgreen:#076c5d;position:fixed;inset:0;z-index:7777;margin:auto;
+ font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ color:#15493e;border:3px solid #fff;border-radius:29px;background:#fffdf5;
+ width:min(444px,calc(100vw - 26px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+ max-width:none;max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0;
+ box-shadow:0 8px 0 #114d4615,0 18px 52px #073b4545;overflow:hidden;text-align:left;
+}
+#launchDialog[open]{display:flex;flex-direction:column}
+#launchDialog::backdrop{background:#0c444e87;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#launchDialog *{box-sizing:border-box}
+#launchDialog button{font:inherit;line-height:1.2;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;background:transparent;padding:0;font-weight:750;min-height:40px;cursor:pointer;border-radius:14px;touch-action:manipulation;transform:none}
+#launchDialog button:focus-visible{outline:3px solid #137765;outline-offset:2px}
+#launchDialog button:active{transform:scale(.98)}
+#launchDialog svg{width:1.15em;height:1.15em;vertical-align:-3px;display:inline-block;color:var(--lgreen);flex:none}
+#launchDialog .launchTop{padding:18px 18px 12px;display:flex;gap:12px;align-items:center;background:linear-gradient(#dff9e9,#fffdf5);flex:none}
+#launchDialog .launchTop img{width:54px;height:54px;border-radius:15px;box-shadow:0 3px 0 #0e947139;flex:none}
+#launchDialog .launchTop span{display:block;font-size:13px;color:#257565;font-weight:700;letter-spacing:2px}
+#launchDialog .launchTop h2{font-size:clamp(19px,5.3vw,24px);letter-spacing:0;line-height:1.35;font-weight:850;margin:0;color:#124d42}
+#launchDialog .launchTop button{background:#fff;border-radius:50%;margin-left:auto;width:40px;height:40px;box-shadow:0 2px 0 #13715720;flex:none}
+#launchScroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 19px 3px;color:#284b44;touch-action:pan-y}
+#launchDialog p{font-size:15px;font-weight:500;margin:0;color:#3f635c;line-height:1.55;text-align:left}
+#launchTabs{margin:14px 0 12px;padding:4px;border-radius:18px;background:#ddf1e9;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3px}
+#launchTabs button{font-size:15px;white-space:nowrap;color:#285a52}
+#launchTabs button[aria-pressed=true]{background:#fff;color:#006b5d;box-shadow:0 2px 4px #0a5a4826}
+#launchDialog #addNow,#launchDialog .launchFoot button{width:100%;background:#087966;color:#fff;box-shadow:0 4px 0 #005b4e;min-height:45px;font-size:17px;border-radius:17px}
+#launchDialog #addNow{margin:4px 0 12px;background:#ffc950;color:#73450c;box-shadow:0 3px 0 #df9a33}
+#howSteps{padding:0;margin:12px 0 15px;display:grid;gap:12px}
+#howSteps li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5}
+#howSteps li>span{background:#0b806c;color:white;font-weight:800;border-radius:50%;min-width:25px;line-height:25px;text-align:center;font-size:14px}
+#howSteps b{font-weight:800;color:#075d4f}
+#launchKeep{background:#fff3d2;border-radius:18px;padding:13px 14px}
+#launchKeep strong{display:block;margin-bottom:3px;font-size:16px;color:#804d0b;letter-spacing:.4px}
+#launchKeep p{color:#6b4a22;font-size:14px}
+#launchDialog #copyLink{background:#fffdf7;color:#006556;padding:9px 14px;margin-top:9px;font-size:15px;border:1px solid #efdaa5}
+#launchDialog #copyHelp:not(:empty){margin-top:6px;font-size:13px}
+#manualLink{display:block;width:100%;min-height:66px;background:#fff;border:1px solid #699e91;border-radius:9px;padding:7px;font-size:16px;resize:vertical}
+#launchDialog .launchFoot{flex:none;background:#fffdf5;padding:13px 19px 20px}
+@media(max-width:355px){
+ #launchDialog .launchTop{padding:12px;gap:9px}
+ #launchDialog .launchTop img{width:44px;height:44px;border-radius:12px}
+ #launchScroll{padding-inline:13px}
+ #launchTabs button{font-size:14px}
+}
+@media(max-height:545px){
+ #launchDialog .launchTop{padding:8px 15px 6px}
+ #launchDialog .launchTop img{width:37px;height:37px;border-radius:10px}
+ #launchDialog .launchTop span{display:none}
+ #launchDialog .launchTop h2{font-size:19px}
+ #launchDialog .launchFoot{padding:7px 15px 11px}
+ #launchDialog .launchFoot button{min-height:37px}
+ #launchDialog{width:min(570px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+}
+@media(prefers-reduced-motion:reduce){#launchDialog,#launchDialog *{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
 <main id="gate">
@@ -81,6 +233,13 @@ button:focus-visible{outline:3px solid #258b84;outline-offset:3px}
 <img src="badge.svg" width="116" height="116" alt="" class="logo">
 <h1>啾啾英语</h1>
 <p>家庭内测版 · 原图版</p>
+<div id="joinHome" hidden>
+ <label for="inviteInput">启用桌面图标</label>
+ <p id="joinTips">首次使用请在这里粘贴完整家庭链接，再输入原来的密码。</p>
+ <input id="inviteInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="900" placeholder="长按粘贴家庭链接" aria-describedby="joinTips">
+ <button type="button" id="useLink">验证家庭链接</button>
+</div>
+
 <div id="credentials" hidden>
 <label for="pass">访问密码</label>
 <div class="field"><input id="pass" type="password" autocomplete="current-password" maxlength="100" placeholder="请输入课程密码" required autocapitalize="off" spellcheck="false" autocorrect="off"><button id="peek" type="button" aria-pressed="false">显示</button></div>
@@ -97,9 +256,36 @@ button:focus-visible{outline:3px solid #258b84;outline-offset:3px}
 <button type="button" id="retry" hidden>重新加载</button>
 
 <p id="bootHelp">若长时间没有反应，请检查网络并刷新页面。</p>
+<div id="welcomeTools"></div>
 <p class="hint">首次请联网，学习进度自动保存在这台设备上</p>
 </form>
 </main>
+<dialog id="launchDialog" aria-labelledby="deviceTitle" aria-describedby="launchNote">
+ <div class="launchTop">
+  <img width="54" height="54" src="apple-touch-icon.png" alt="">
+  <div><span>啾啾英语</span><h2 id="deviceTitle">把啾啾加到桌面</h2></div>
+  <button type="button" data-launch="close" aria-label="关闭指引"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div id="launchScroll">
+  <p id="launchNote" role="status"></p>
+  <div id="launchTabs" role="group" aria-label="选择设备">
+   <button type="button" data-system="apple">iPhone / iPad</button>
+   <button type="button" data-system="android">安卓</button>
+   <button type="button" data-system="computer">电脑</button>
+  </div>
+  <button type="button" id="addNow" data-launch="install" hidden>添加到主屏幕</button>
+  <ol id="howSteps"></ol>
+  <div id="launchKeep">
+   <strong id="launchToken"></strong>
+   <p id="migration"></p>
+   <button type="button" id="copyLink" data-launch="copy" hidden>复制家庭链接</button>
+   <p id="copyHelp" role="status"></p>
+   <textarea readonly rows="3" id="manualLink" aria-label="手动复制家庭链接" spellcheck="false" hidden></textarea>
+  </div>
+ </div>
+ <div class="launchFoot"><button type="button" data-launch="close">我知道了</button></div>
+</dialog>
+
 <noscript>请用 Safari 的普通标签页打开并启用 JavaScript。</noscript>
-<script src="mobile.js?rev=6cbb23857655" defer></script>
+<script src="mobile.js?rev=bcfa6ee61ad5" defer></script>
 </body></html>
