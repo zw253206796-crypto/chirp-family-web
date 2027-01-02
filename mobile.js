@@ -26,7 +26,7 @@ THE SOFTWARE.
 
 'use strict';
 (()=>{
- const meta={"rev":"e4845f3d490a","id":"56b8bd7abe8cc4","count":22,"files":[["m-87381967600a58.bin",604871],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-65942d46f19323.bin",503549],["m-9e41e78c38959e.bin",711800],["m-359120fb850878.bin",507365],["m-c544dfa866b41a.bin",492429],["m-1eef1335b78b47.bin",481750],["m-f65b05bdfcb022.bin",414806],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28,"passwordBox":{"salt":"nwEEL+IGfzKRMdAbc986SJUwHxzRsN9l","wrapped":"WNfG2kWGNeTKckG8mJ2ZzbZZviGBu6VOr7MtHFrLcP7ztxCnOr/Qk5DK3HU12gopSKiXTI7gANLAhGcv"}},version=meta.id,find=id=>document.getElementById(id);
+ const meta={"rev":"f39984551bf1","id":"56b8bd7abe8cc4","count":22,"files":[["m-87381967600a58.bin",604871],["56b8bd7abe8cc4-1.bin",1572892],["56b8bd7abe8cc4-2.bin",1572892],["56b8bd7abe8cc4-3.bin",1572892],["56b8bd7abe8cc4-4.bin",1572892],["56b8bd7abe8cc4-5.bin",1572892],["56b8bd7abe8cc4-6.bin",1572892],["56b8bd7abe8cc4-7.bin",1572892],["56b8bd7abe8cc4-8.bin",1572892],["56b8bd7abe8cc4-9.bin",1572892],["56b8bd7abe8cc4-10.bin",1572892],["56b8bd7abe8cc4-11.bin",1572892],["56b8bd7abe8cc4-12.bin",1572892],["56b8bd7abe8cc4-13.bin",1572892],["56b8bd7abe8cc4-14.bin",1572892],["56b8bd7abe8cc4-15.bin",1572892],["56b8bd7abe8cc4-16.bin",1572892],["56b8bd7abe8cc4-17.bin",1572892],["56b8bd7abe8cc4-18.bin",1572892],["56b8bd7abe8cc4-19.bin",1572892],["56b8bd7abe8cc4-20.bin",1572892],["56b8bd7abe8cc4-21.bin",1419349],["m-65942d46f19323.bin",503549],["m-9e41e78c38959e.bin",711800],["m-359120fb850878.bin",507365],["m-c544dfa866b41a.bin",492429],["m-1eef1335b78b47.bin",481750],["m-f65b05bdfcb022.bin",414806],["m-335f92e71aa2a9.bin",450469],["m-bf53d5e74f8c02.bin",425839],["m-6abb8d7a9f612a.bin",481592],["m-2796e3485d755d.bin",454708],["m-3718163985a592.bin",496682],["m-cc018230f5668a.bin",160624]],"afterArt":28,"passwordBox":{"salt":"nwEEL+IGfzKRMdAbc986SJUwHxzRsN9l","wrapped":"WNfG2kWGNeTKckG8mJ2ZzbZZviGBu6VOr7MtHFrLcP7ztxCnOr/Qk5DK3HU12gopSKiXTI7gANLAhGcv"}},version=meta.id,find=id=>document.getElementById(id);
  const form=find('access'),credentials=find('credentials'),remember=find('remember'),peek=find('peek'),enter=find('enter'),secret=find('pass');
  const text=new TextEncoder(),decoder=new TextDecoder(),lockFlag='chirp-travel-lock';
  const name='chirp-travel-packets-'+version;
@@ -247,17 +247,17 @@ THE SOFTWARE.
  }
  function request(i,url){
   return new Promise((resolve,reject)=>{
-   const req=new XMLHttpRequest();let timer,settled=false;
+   const req=new XMLHttpRequest();let timer,settled=false,received=0;
    const finish=(e,raw)=>{
     if(settled)return;
     settled=true;clearTimeout(timer);
     if(e)reject(Error(e));else resolve(raw)
    };
    const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>{finish('timeout');req.abort()},9500)};
-   req.open('GET',url);req.responseType='arraybuffer';req.timeout=65000;
+   req.open('GET',url);req.responseType='arraybuffer';req.timeout=0;
    req.onerror=req.onabort=()=>finish('network');
    req.ontimeout=()=>finish('timeout');
-   req.onprogress=e=>{if(!settled&&e.loaded>0){reset();report(i,e.loaded)}};
+   req.onprogress=e=>{if(!settled&&e.loaded>received){received=e.loaded;reset();report(i,e.loaded)}};
    req.onload=()=>{
     if(req.status!==200||req.response?.byteLength!==size(i))return finish('incomplete');
     finish(null,req.response)

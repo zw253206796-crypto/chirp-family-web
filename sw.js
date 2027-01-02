@@ -1,5 +1,5 @@
 'use strict';
-const rev='e4845f3d490a',prefix='chirp-travel-shell-',name=prefix+rev;
+const rev='f39984551bf1',prefix='chirp-travel-shell-',name=prefix+rev;
 const root=self.registration.scope,first=root+'start.html';
 const paths=['start.html','mobile.js?rev='+rev,'badge.svg','badge.png','manifest.webmanifest?rev='+rev,
  'apple.webmanifest?rev='+rev,'apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png'].map(p=>root+p);
