@@ -1,5 +1,5 @@
 'use strict';
-const rev='bcfa6ee61ad5',prefix='chirp-travel-shell-',name=prefix+rev;
+const rev='e4845f3d490a',prefix='chirp-travel-shell-',name=prefix+rev;
 const root=self.registration.scope,first=root+'start.html';
 const paths=['start.html','mobile.js?rev='+rev,'badge.svg','badge.png','manifest.webmanifest?rev='+rev,
  'apple.webmanifest?rev='+rev,'apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png'].map(p=>root+p);
@@ -18,8 +18,23 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const keys=await caches.keys();
  await self.clients.claim();
- for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==name)await caches.delete(k)
+ for(const k of keys)if(k.startsWith(prefix)&&k!==name)await caches.delete(k);
+ // Move only an unused legacy launcher off the cached link form. Never reload
+ // a learner's active session, discard media, or touch another app's windows.
+ const old='bcfa6ee61ad5';
+ if(!keys.includes(prefix+old))return;
+ try{
+  for(const k of keys)if(k.startsWith('chirp-travel-packets-')&&(await (await caches.open(k)).keys()).length)return;
+  const legacy=new Set([root,first,first+'?home=1',first+'?v='+old]);
+  for(const page of await self.clients.matchAll({type:'window'})){
+   if(legacy.has(page.url)&&typeof page.navigate==='function'){
+    // Navigation can only finish once activation has completed.
+    page.navigate(first+'?v='+rev).catch(()=>{})
+   }
+  }
+ }catch{ /* A closed window will use the new cached page on its next launch. */ }
 })()));
 self.addEventListener('fetch',e=>{
  const req=e.request;if(req.method!=='GET')return;
